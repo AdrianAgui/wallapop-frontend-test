@@ -3,7 +3,8 @@ import { Injectable } from '@angular/core';
 import { map, Observable, of, BehaviorSubject, Subject } from 'rxjs';
 import { Product, ProductsResponse } from '../../interfaces/product.interface';
 
-const endpoint = 'https://frontend-tech-test-data.s3.eu-west-1.amazonaws.com/items.json';
+const dataUrl = 'https://webpublic.s3-eu-west-1.amazonaws.com/tech-test';
+const endpoint = `${dataUrl}/items.json`;
 
 @Injectable({
   providedIn: 'root'
@@ -45,7 +46,12 @@ export class ProductsService {
 
   private setProductsIds(list: ProductsResponse) {
     return list.items.map((item, index) => {
-      return { ...item, id: index + 1 };
+      return { ...item, id: index + 1, image: this.getImageUrl(item.image) };
     });
+  }
+
+  // The images in items.json still point to a bucket that no longer exists.
+  private getImageUrl(image: string) {
+    return `${dataUrl}/img/${image.split('/').pop()}`;
   }
 }
