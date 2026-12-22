@@ -56,7 +56,6 @@
 
       .like-container {
         $size: 75px;
-        $frames: 62;
 
         position: absolute;
         top: 0;
@@ -82,28 +81,39 @@
         }
 
         .heart {
-          background-image: url('https://assets.codepen.io/23500/Hashflag-AppleEvent.svg');
+          display: flex;
+          align-items: center;
+          justify-content: center;
           background-color: rgba(255, 255, 255, 0.4);
-          background-size: calc($size * $frames) $size;
-          background-repeat: no-repeat;
-          background-position-x: calc($size * ($frames * -1 + 2));
-          background-position-y: calc($size * 0.02);
           width: $size;
           height: $size;
           border-radius: 0 0 0 40px;
+
+          svg {
+            width: 34px;
+            fill: rgba(255, 255, 255, 0.7);
+            stroke: #333;
+            stroke-width: 1.5;
+            stroke-linejoin: round;
+            transition: fill 0.2s, stroke 0.2s;
+          }
         }
 
-        input:checked + .heart {
-          animation: like 1s steps(calc($frames - 3));
-          animation-fill-mode: forwards;
+        input:checked + .heart svg {
+          fill: #e1255e;
+          stroke: #e1255e;
+          animation: like 0.4s ease-out;
         }
 
         @keyframes like {
           0% {
-            background-position-x: 0;
+            transform: scale(0.6);
+          }
+          60% {
+            transform: scale(1.3);
           }
           100% {
-            background-position-x: calc($size * ($frames * -1 + 3));
+            transform: scale(1);
           }
         }
       }
